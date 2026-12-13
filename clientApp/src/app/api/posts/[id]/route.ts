@@ -34,12 +34,12 @@ export async function GET(
       //console.log("user", user);
       // 投稿が見つからなかった場合は404エラーを返す
       //console.log("id", id);
-      const post  = await databases.getDocument(
+      const post  = await databases.getDocument<AppwritePost>(
         process.env.APPWRITE_DATABASE_ID!,
         process.env.APPWRITE_POSTS_COLLECTION_ID!,
         id
       ).then((post) => {
-        return post as AppwritePost;
+        return post;
       }).catch(() => {
         //console.error("投稿が見つからなかったよ！💦", error);
         return NextResponse.json(

@@ -6,7 +6,7 @@
  *
  * 同じ項目を先頭に持つインデックスがあれば「ある」とみなす。何度実行しても大丈夫。
  */
-import { Client, Databases, IndexType } from "node-appwrite";
+import { Client, Databases, DatabasesIndexType } from "node-appwrite";
 
 const APPLY = process.argv.includes("--apply");
 const env = (k) => process.env[k];
@@ -61,7 +61,7 @@ async function main() {
       console.log(`  ない   ${label}`);
       continue;
     }
-    await databases.createIndex(db, collection, key, IndexType.Key, attributes, orders);
+    await databases.createIndex(db, collection, key, DatabasesIndexType.Key, attributes, orders);
     console.log(`  作った ${label}（使えるようになるまで少しかかります）`);
   }
   if (!APPLY && todo > 0) console.log(`足りないインデックスが ${todo} 個あります。作るには --apply を付けてください。`);

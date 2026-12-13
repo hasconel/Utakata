@@ -13,7 +13,7 @@
  * 実行したら、表示されるIDを .env.production の APPWRITE_SHARES_COLLECTION_ID に入れてね。
  * 何度実行しても大丈夫（あるものは飛ばす）。
  */
-import { Client, Databases, IndexType, Permission, Role } from "node-appwrite";
+import { Client, Databases, DatabasesIndexType, Permission, Role } from "node-appwrite";
 
 const APPLY = process.argv.includes("--apply");
 const required = ["APPWRITE_ENDPOINT", "APPWRITE_PROJECT_ID", "APPWRITE_API_KEY", "APPWRITE_DATABASE_ID"];
@@ -94,7 +94,7 @@ async function main() {
       console.log(`  インデックス ${keys.join(" + ")}: 作ります（--apply で実行）`);
       continue;
     }
-    await databases.createIndex(db, collection, key, IndexType.Key, keys);
+    await databases.createIndex(db, collection, key, DatabasesIndexType.Key, keys);
     console.log(`  インデックス ${keys.join(" + ")}: 作りました（使えるようになるまで少しかかります）`);
   }
 
