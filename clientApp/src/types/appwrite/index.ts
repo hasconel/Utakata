@@ -1,7 +1,14 @@
 
 import { Models } from "node-appwrite";
 
+/*
+ * node-appwrite 17 以降、Models.Document には「どんな項目でも持てる」索引シグネチャが無くなった
+ * （Models.DefaultDocument の方へ移った）。ここの型は、宣言していない項目（inbox や replies など）も
+ * 読んでいるので、以前の Models.Document と同じ振る舞いになるよう、それぞれに付け直している。
+ */
+
 export interface Actor extends Models.Document {
+  [key: string]: any;
   userId: string;
   preferredUsername: string;
   actorId: string;
@@ -15,18 +22,21 @@ export interface Actor extends Models.Document {
 }
 
 export interface Follow extends Models.Document {
+  [key: string]: any;
   object: string;
   actor: string;
   id: string;
 }
 
 export interface Like extends Models.Document {
+  [key: string]: any;
   object: string;
   actor: string;
   id: string;
 }
 
 export interface Notification extends Models.Document {
+  [key: string]: any;
   type: string;
   from: string;
   to: string;
@@ -36,6 +46,7 @@ export interface Notification extends Models.Document {
 }
 
 export interface Post extends Models.Document {
+  [key: string]: any;
   content: string;
   username: string;
   activityId: string;
@@ -51,12 +62,14 @@ export interface Post extends Models.Document {
 }
 
 export interface ActorSub extends Models.Document {
+  [key: string]: any;
   followersCount: number;
   followingCount: number;
   id: string;
 }
 
 export interface PostSub extends Models.Document {
+  [key: string]: any;
   repliesCount?: number;
   likedActors?: string[];
   activityId: string;
